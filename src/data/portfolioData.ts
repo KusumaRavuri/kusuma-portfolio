@@ -325,7 +325,7 @@ export const PROJECT_ITEMS: ProjectItem[] = [
       'openpyxl',
       'ReportLab',
     ],
-    repoUrl: 'https://github.com/KusumaRavuri',
+    repoUrl: 'https://github.com/KusumaRavuri/ADA_Application_Website',
     demoUrl: 'https://ada-application-website.onrender.com',
   },
   {
