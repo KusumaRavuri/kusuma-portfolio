@@ -95,7 +95,7 @@ export const PROFILE = {
   links: {
     github: 'https://github.com/KusumaRavuri',
     linkedin: 'https://linkedin.com/in/kusuma-ravuri',
-    resume: '/Kusuma_Resumee.pdf',
+    resume: `${import.meta.env.BASE_URL}Kusuma_Resumee.pdf`,
     email: 'mailto:ravurikusuma05@gmail.com',
     emailLabel: 'Email Me',
   },
