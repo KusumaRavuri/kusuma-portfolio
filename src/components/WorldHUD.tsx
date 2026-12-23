@@ -67,7 +67,7 @@ export function WorldHUD({
           onClick={onResetView}
           className="pointer-events-auto whitespace-nowrap shrink-0 font-display text-sm font-semibold tracking-wide text-[#F5F7FF] transition-opacity hover:opacity-80 md:text-base"
         >
-          Beyond the Screen
+          Kusuma's Portfolio
         </button>
 
         <div className="pointer-events-auto flex items-center gap-2 shrink-0">
