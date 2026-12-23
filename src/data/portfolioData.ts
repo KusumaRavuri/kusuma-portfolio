@@ -534,6 +534,6 @@ export const AGENTIC_WORKSHOP = {
 export const SECRET_NOTE = {
   title: 'You looked beneath the ledge.',
   subtitle: 'A little world built from things I love',
-  body: 'I have always loved playing games, exploring 3D worlds, and getting lost in places that feel a little magical. I wanted my portfolio to feel less like a page you scroll through and more like a world you step into — a place where you can wander, discover, and find something new around every corner. That is why I built this little world of my own, bringing together my love for games, 3D graphics, and fantasy with the work I want to share. And if you made it all the way here, thanks for taking the long way around.',
+  body: 'I love games, 3D worlds, and places that feel a little magical. I wanted my portfolio to be more than a page to scroll through — a world to explore, where every corner holds something new. This little world brings together my love for games, 3D graphics, and fantasy with the work I want to share. Thanks for taking the long way around.',
   signature: '— Kusuma Ravuri',
 };
