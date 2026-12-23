@@ -113,7 +113,7 @@ export const ZONES: Record<ZoneId, ZoneMeta> = {
   about: {
     id: 'about',
     label: 'About',
-    landmark: 'The Central Beacon',
+    landmark: 'The Origin',
     shortHint: 'Activate to awaken the island core',
     cameraPos: [5.4, 4.6, 8.8],
     cameraTarget: [0.8, 2.3, 0],
@@ -137,7 +137,7 @@ export const ZONES: Record<ZoneId, ZoneMeta> = {
   projects: {
     id: 'projects',
     label: 'Projects',
-    landmark: 'Interactive Workshop',
+    landmark: 'The Innovation Lab',
     shortHint: 'Select an artifact to unfold its build',
     cameraPos: [12.4, 4.5, 11.8],
     cameraTarget: [6.6, 1.8, 4.8],
@@ -160,9 +160,9 @@ export const ZONES: Record<ZoneId, ZoneMeta> = {
   },
   workshop: {
     id: 'workshop',
-    label: 'Agentic AI Workshop',
-    landmark: 'Northern Ridge · IIIT Hyderabad',
-    shortHint: 'Inspect the Agentic AI Workshop landmark',
+    label: 'Workshops & Events',
+    landmark: 'The Discovery',
+    shortHint: 'Discover new ideas and experiences',
     cameraPos: [4.6, 3.6, -4.4],
     cameraTarget: [0, 1.35, -10.8],
   },
@@ -219,7 +219,7 @@ export const EDUCATION_ITEMS: EducationItem[] = [
   {
     id: 'edu-school',
     starIndex: 2,
-    title: 'Secondary School Certificate',
+    title: 'Secondary Education',
     institution: 'Bhavan’s Sri Ramakrishna Vidyalaya',
     period: '2020 — 2021',
     summary:
@@ -243,9 +243,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     summary:
       'Worked on interactive 3D graphics and application development during a project traineeship in the Virtual Reality Division at ADA, Bengaluru.',
     highlights: [
-      'Explored Modern OpenGL and ODE for physics-based 3D graphics, collision detection, and rigid-body dynamics; also explored the rbfx game engine.',
-      'Developed a Flask-based application portal with multi-step forms, file uploads, PDF generation, and Excel record management.',
-      'Presented the work to the Director of ADA.',
+      '- Explored Modern OpenGL and ODE for physics-based 3D graphics, collision detection, and rigid-body dynamics; also explored the rbfx game engine.',
+      '- Developed a Flask-based application portal with multi-step forms, file uploads, PDF generation, and Excel record management.',
+      '- Presented the work to the Director of ADA.',
     ],
   },
   {
@@ -257,8 +257,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     summary:
       'Worked on AirAware, an air-quality prediction project, applying Python-based data analysis and visualization techniques.',
     highlights: [
-      'Used Python and Pandas for data preprocessing and exploratory data analysis.',
-      'Explored air-quality data patterns and created visualizations to communicate findings.',
+      '- Used Python and Pandas for data preprocessing and exploratory data analysis.',
+      '- Explored air-quality data patterns and created visualizations to communicate findings.',
     ],
   },
   {
@@ -270,8 +270,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     summary:
       'Participated in the Pragati Path to Future program, following the Data Science learning track.',
     highlights: [
-      'Completed more than 20 hours of training.',
-      'Earned more than 15 certifications through the learning program.',
+      '- Completed 20+ hours of training in Data Science.',
+      '- Earned more than 15+ certifications through the learning program.',
     ],
   },
 ];
@@ -288,9 +288,9 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Built an AI-powered campus assistant that helps students explore official GITAM academic regulations using retrieval-augmented generation and semantic search.',
     features: [
-      'Indexed official academic regulations into 493 searchable chunks.',
-      'Used FAISS and Sentence Transformers for semantic retrieval.',
-      'Integrated the Gemini API and built an interactive Streamlit application.',
+      '- Indexed official academic regulations into 493 searchable chunks.',
+      '- Used FAISS and Sentence Transformers for semantic retrieval.',
+      '- Integrated the Gemini API and built an interactive Streamlit application.',
     ],
     stack: [
       'Python',
@@ -311,9 +311,9 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Developed a Flask-based application portal during my project traineeship at ADA, simplifying application data collection and record management.',
     features: [
-      'Created multi-step forms and file-upload workflows.',
-      'Automated PDF generation and Excel record management.',
-      'Built the application using a Python backend and a web-based interface.',
+      '- Created multi-step forms and file-upload workflows.',
+      '- Automated PDF generation and Excel record management.',
+      '- Built the application using a Python backend and a web-based interface.',
     ],
     stack: [
       'Python',
@@ -337,9 +337,9 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Developed a machine learning application to classify news articles as real or fake using text processing and a Logistic Regression model.',
     features: [
-      'Applied TF-IDF to convert article text into numerical features.',
-      'Trained a Logistic Regression classifier using a dataset of more than 20,000 articles.',
-      'Built a Streamlit interface for interactive predictions.',
+      '- Applied TF-IDF to convert article text into numerical features.',
+      '- Trained a Logistic Regression classifier using a dataset of more than 20,000+ articles.',
+      '- Built a Streamlit interface for interactive predictions.',
     ],
     stack: [
       'Python',
@@ -354,56 +354,67 @@ export const PROJECT_ITEMS: ProjectItem[] = [
 ];
 
 
-
 export const SKILL_NODES: SkillNode[] = [
   {
     id: 'sk-cpp',
-    label: 'C & Java',
+    label: 'Programming Languages',
     group: 'Languages',
     position: [-1.8, 1.5, -1.2],
     connections: ['sk-algo', 'sk-py', 'sk-sys'],
     description:
-      'Programming fundamentals using C and Java, with an ongoing focus on problem-solving and core computer science concepts.',
-    tools: ['C', 'Java', 'Programming Fundamentals'],
+      'Programming fundamentals using Python, C, and Java, with a focus on problem-solving and building practical applications.',
+    tools: ['Python', 'C', 'Java'],
   },
   {
     id: 'sk-py',
-    label: 'Python',
+    label: 'Python Libraries',
     group: 'Languages',
     position: [0.0, 2.25, -1.55],
     connections: ['sk-cpp', 'sk-ai', 'sk-api'],
     description:
-      'Building applications, automating workflows, processing data, and developing practical AI and machine learning projects.',
-    tools: ['Python', 'Pandas', 'Scikit-learn'],
+      'Using Python libraries for data analysis, numerical computing, machine learning, and automated document and spreadsheet generation.',
+    tools: [
+      'Pandas',
+      'NumPy',
+      'Scikit-learn',
+      'openpyxl',
+      'ReportLab',
+    ],
   },
   {
     id: 'sk-ts',
-    label: 'JavaScript',
-    group: 'Languages',
+    label: 'Web Development',
+    group: 'Systems & Web',
     position: [1.85, 1.6, -0.75],
     connections: ['sk-web', 'sk-api', 'sk-graphics'],
     description:
-      'Creating interactive web experiences and connecting frontend interfaces with application logic.',
-    tools: ['JavaScript', 'HTML', 'CSS'],
+      'Building interactive web interfaces and web applications using frontend technologies and Python-based backend frameworks.',
+    tools: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Flask'],
   },
   {
     id: 'sk-algo',
-    label: 'Data Structures',
+    label: 'Data Structures & Core CS',
     group: 'Systems & Web',
     position: [-1.65, 2.45, 0.75],
     connections: ['sk-cpp', 'sk-ai', 'sk-sys'],
     description:
-      'Developing a foundation in data structures, algorithms, logical reasoning, and core computer science concepts.',
-    tools: ['Data Structures', 'Algorithms', 'Problem Solving'],
+      'Building a foundation in data structures, algorithms, object-oriented programming, database management, and problem-solving.',
+    tools: [
+      'Data Structures',
+      'Algorithms',
+      'OOP',
+      'DBMS',
+      'Problem Solving',
+    ],
   },
   {
     id: 'sk-web',
-    label: 'Web Development',
+    label: 'Web Technologies',
     group: 'Systems & Web',
     position: [1.65, 2.35, 1.1],
     connections: ['sk-ts', 'sk-graphics', 'sk-api'],
     description:
-      'Building web applications with responsive interfaces and Python-based backend functionality.',
+      'Developing responsive web applications with frontend components, backend functionality, and interactive user interfaces.',
     tools: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Flask'],
   },
   {
@@ -414,7 +425,14 @@ export const SKILL_NODES: SkillNode[] = [
     connections: ['sk-py', 'sk-algo', 'sk-graphics'],
     description:
       'Applying machine learning, text classification, data preprocessing, and retrieval-based techniques in practical projects.',
-    tools: ['Pandas', 'Scikit-learn', 'TF-IDF', 'FAISS'],
+    tools: [
+      'Machine Learning',
+      'TF-IDF',
+      'Scikit-learn',
+      'FAISS',
+      'Sentence Transformers',
+      'Gemini API',
+    ],
   },
   {
     id: 'sk-sys',
@@ -423,18 +441,25 @@ export const SKILL_NODES: SkillNode[] = [
     position: [-0.95, 1.05, 1.55],
     connections: ['sk-cpp', 'sk-algo', 'sk-api'],
     description:
-      'Using development and collaboration tools to build, test, manage, and deploy software projects.',
-    tools: ['Git', 'GitHub', 'VS Code', 'Streamlit'],
+      'Using development, version control, and deployment tools to build, manage, test, and deploy software projects.',
+    tools: [
+      'Git',
+      'GitHub',
+      'VS Code',
+      'Visual Studio 2022',
+      'Streamlit',
+      'Render',
+    ],
   },
   {
     id: 'sk-api',
-    label: 'Databases & APIs',
+    label: 'Databases & Backend',
     group: 'Infrastructure',
     position: [0.65, 1.1, 1.45],
     connections: ['sk-py', 'sk-ts', 'sk-web', 'sk-sys'],
     description:
-      'Working with structured data, application interfaces, and backend workflows to build useful software.',
-    tools: ['SQL', 'REST APIs', 'Flask', 'openpyxl'],
+      'Working with structured data, Python backend development, and automated spreadsheet and document workflows.',
+    tools: ['SQL', 'Flask', 'openpyxl', 'ReportLab'],
   },
   {
     id: 'sk-graphics',
@@ -444,9 +469,12 @@ export const SKILL_NODES: SkillNode[] = [
     connections: ['sk-ts', 'sk-web', 'sk-ai'],
     description:
       'Exploring interactive 3D graphics, physics-based simulations, collision detection, and real-time visual experiences.',
-    tools: ['Modern OpenGL', 'ODE Physics', 'rbfx', 'Three.js'],
+    tools: ['Modern OpenGL', 'ODE Physics', 'rbfx'],
   },
 ];
+
+
+
 
 export const ACHIEVEMENT_STARS: AchievementStar[] = [
   {
@@ -501,24 +529,32 @@ export const ACHIEVEMENT_STARS: AchievementStar[] = [
   },
 ];
 
+
 export const AGENTIC_WORKSHOP = {
   title: 'Agentic AI Workshop',
   institution: 'IIIT Hyderabad',
   date: 'October 2026',
   location: 'Hyderabad, India',
   summary:
-    'A dedicated workshop highlight placed on the Northern Ridge behind the Central Beacon. Replace the placeholder notes below with the specific sessions, tools, and takeaways from your experience at IIIT Hyderabad.',
+    'Attended an Agentic AI workshop at IIIT Hyderabad, exploring tools and approaches for building AI-powered workflows and applications.',
   highlights: [
-    'Placeholder: core concepts explored around agentic AI workflows, planning, and tool use.',
-    'Placeholder: hands-on lab, prototype, or collaborative exercise completed during the workshop.',
-    'Placeholder: key takeaways, mentors, or projects inspired by attending.',
+    'Explored the fundamentals of agentic AI and AI-driven workflows.',
+    'Gained exposure to tools such as n8n, Postman, and Model Context Protocol (MCP).',
+    'Explored workflow integration and automation through practical experimentation.',
   ],
-  topics: ['Agentic Workflows', 'Tool Calling', 'Multi-Step Reasoning', 'Applied AI Systems'],
+  topics: [
+    'Agentic AI',
+    'n8n',
+    'Postman',
+    'Model Context Protocol (MCP)',
+    'Workflow Automation',
+  ],
 };
+
 
 export const SECRET_NOTE = {
   title: 'You looked beneath the ledge.',
-  subtitle: 'A quiet note from the builder',
-  body: 'Not every good detail belongs on the front page. I like building spaces that reward curiosity — small touches that wait patiently for someone to tilt the camera, test an edge, or click one more time. Thanks for taking the long way around.',
+  subtitle: 'A little world built from things I love',
+  body: 'I have always loved playing games, exploring 3D worlds, and getting lost in places that feel a little magical. I wanted my portfolio to feel less like a page you scroll through and more like a world you step into — a place where you can wander, discover, and find something new around every corner. That is why I built this little world of my own, bringing together my love for games, 3D graphics, and fantasy with the work I want to share. And if you made it all the way here, thanks for taking the long way around.',
   signature: '— Kusuma Ravuri',
 };
