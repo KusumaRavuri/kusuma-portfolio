@@ -370,7 +370,7 @@ export const SKILL_NODES: SkillNode[] = [
     label: 'Python Libraries',
     group: 'Languages',
     position: [0.0, 2.25, -1.55],
-    connections: ['sk-cpp', 'sk-ai', 'sk-api'],
+    connections: ['sk-cpp', 'sk-ai', 'sk-ts'],
     description:
       'Using Python libraries for data analysis, numerical computing, machine learning, and automated document and spreadsheet generation.',
     tools: [
@@ -386,9 +386,9 @@ export const SKILL_NODES: SkillNode[] = [
     label: 'Web Development',
     group: 'Systems & Web',
     position: [1.85, 1.6, -0.75],
-    connections: ['sk-web', 'sk-api', 'sk-graphics'],
+    connections: ['sk-py', 'sk-ai', 'sk-graphics', 'sk-sys'],
     description:
-      'Building interactive web interfaces and web applications using frontend technologies and Python-based backend frameworks.',
+      'Building interactive web applications using frontend technologies, Python-based backend frameworks, and responsive user interfaces.',
     tools: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Flask'],
   },
   {
@@ -398,31 +398,22 @@ export const SKILL_NODES: SkillNode[] = [
     position: [-1.65, 2.45, 0.75],
     connections: ['sk-cpp', 'sk-ai', 'sk-sys'],
     description:
-      'Building a foundation in data structures, algorithms, object-oriented programming, database management, and problem-solving.',
+      'Building a foundation in data structures, algorithms, object-oriented programming, database management, SQL, and problem-solving.',
     tools: [
       'Data Structures',
       'Algorithms',
       'OOP',
       'DBMS',
+      'SQL',
       'Problem Solving',
     ],
-  },
-  {
-    id: 'sk-web',
-    label: 'Web Technologies',
-    group: 'Systems & Web',
-    position: [1.65, 2.35, 1.1],
-    connections: ['sk-ts', 'sk-graphics', 'sk-api'],
-    description:
-      'Developing responsive web applications with frontend components, backend functionality, and interactive user interfaces.',
-    tools: ['HTML', 'CSS', 'JavaScript', 'Bootstrap', 'Flask'],
   },
   {
     id: 'sk-ai',
     label: 'AI & Data Science',
     group: 'AI & Data',
     position: [-0.2, 3.15, -0.1],
-    connections: ['sk-py', 'sk-algo', 'sk-graphics'],
+    connections: ['sk-py', 'sk-algo', 'sk-ts', 'sk-graphics'],
     description:
       'Applying machine learning, text classification, data preprocessing, and retrieval-based techniques in practical projects.',
     tools: [
@@ -439,7 +430,7 @@ export const SKILL_NODES: SkillNode[] = [
     label: 'Development Tools',
     group: 'Infrastructure',
     position: [-0.95, 1.05, 1.55],
-    connections: ['sk-cpp', 'sk-algo', 'sk-api'],
+    connections: ['sk-cpp', 'sk-algo', 'sk-ts'],
     description:
       'Using development, version control, and deployment tools to build, manage, test, and deploy software projects.',
     tools: [
@@ -452,28 +443,16 @@ export const SKILL_NODES: SkillNode[] = [
     ],
   },
   {
-    id: 'sk-api',
-    label: 'Databases & Backend',
-    group: 'Infrastructure',
-    position: [0.65, 1.1, 1.45],
-    connections: ['sk-py', 'sk-ts', 'sk-web', 'sk-sys'],
-    description:
-      'Working with structured data, Python backend development, and automated spreadsheet and document workflows.',
-    tools: ['SQL', 'Flask', 'openpyxl', 'ReportLab'],
-  },
-  {
     id: 'sk-graphics',
     label: '3D Graphics & VR',
     group: 'Systems & Web',
     position: [0.85, 2.95, -0.15],
-    connections: ['sk-ts', 'sk-web', 'sk-ai'],
+    connections: ['sk-ts', 'sk-ai'],
     description:
       'Exploring interactive 3D graphics, physics-based simulations, collision detection, and real-time visual experiences.',
     tools: ['Modern OpenGL', 'ODE Physics', 'rbfx'],
   },
 ];
-
-
 
 
 export const ACHIEVEMENT_STARS: AchievementStar[] = [
