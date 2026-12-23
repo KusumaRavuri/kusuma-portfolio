@@ -243,9 +243,9 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     summary:
       'Worked on interactive 3D graphics and application development during a project traineeship in the Virtual Reality Division at ADA, Bengaluru.',
     highlights: [
-      '- Explored Modern OpenGL and ODE for physics-based 3D graphics, collision detection, and rigid-body dynamics; also explored the rbfx game engine.',
-      '- Developed a Flask-based application portal with multi-step forms, file uploads, PDF generation, and Excel record management.',
-      '- Presented the work to the Director of ADA.',
+      'Explored Modern OpenGL and ODE for physics-based 3D graphics, collision detection, and rigid-body dynamics; also explored the rbfx game engine.',
+      'Developed a Flask-based application portal with multi-step forms, file uploads, PDF generation, and Excel record management.',
+      'Presented the work to the Director of ADA.',
     ],
   },
   {
@@ -257,8 +257,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     summary:
       'Worked on AirAware, an air-quality prediction project, applying Python-based data analysis and visualization techniques.',
     highlights: [
-      '- Used Python and Pandas for data preprocessing and exploratory data analysis.',
-      '- Explored air-quality data patterns and created visualizations to communicate findings.',
+      'Used Python and Pandas for data preprocessing and exploratory data analysis.',
+      'Explored air-quality data patterns and created visualizations to communicate findings.',
     ],
   },
   {
@@ -270,8 +270,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
     summary:
       'Participated in the Pragati Path to Future program, following the Data Science learning track.',
     highlights: [
-      '- Completed 20+ hours of training in Data Science.',
-      '- Earned more than 15+ certifications through the learning program.',
+      'Completed 20+ hours of training in Data Science.',
+      'Earned more than 15+ certifications through the learning program.',
     ],
   },
 ];
@@ -288,9 +288,9 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Built an AI-powered campus assistant that helps students explore official GITAM academic regulations using retrieval-augmented generation and semantic search.',
     features: [
-      '- Indexed official academic regulations into 493 searchable chunks.',
-      '- Used FAISS and Sentence Transformers for semantic retrieval.',
-      '- Integrated the Gemini API and built an interactive Streamlit application.',
+      'Indexed official academic regulations into 493 searchable chunks.',
+      'Used FAISS and Sentence Transformers for semantic retrieval.',
+      'Integrated the Gemini API and built an interactive Streamlit application.',
     ],
     stack: [
       'Python',
@@ -311,9 +311,9 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Developed a Flask-based application portal during my project traineeship at ADA, simplifying application data collection and record management.',
     features: [
-      '- Created multi-step forms and file-upload workflows.',
-      '- Automated PDF generation and Excel record management.',
-      '- Built the application using a Python backend and a web-based interface.',
+      'Created multi-step forms and file-upload workflows.',
+      'Automated PDF generation and Excel record management.',
+      'Built the application using a Python backend and a web-based interface.',
     ],
     stack: [
       'Python',
@@ -337,9 +337,9 @@ export const PROJECT_ITEMS: ProjectItem[] = [
     summary:
       'Developed a machine learning application to classify news articles as real or fake using text processing and a Logistic Regression model.',
     features: [
-      '- Applied TF-IDF to convert article text into numerical features.',
-      '- Trained a Logistic Regression classifier using a dataset of more than 20,000+ articles.',
-      '- Built a Streamlit interface for interactive predictions.',
+      'Applied TF-IDF to convert article text into numerical features.',
+      'Trained a Logistic Regression classifier using a dataset of more than 20,000+ articles.',
+      'Built a Streamlit interface for interactive predictions.',
     ],
     stack: [
       'Python',
