@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { CertificateModal, CertificatePreview } from './components/CertificateModal';
 import { PortfolioCanvas } from './components/PortfolioCanvas';
 import { SpatialPanel } from './components/SpatialPanel';
 import { WorldHUD } from './components/WorldHUD';
@@ -42,6 +43,7 @@ export default function App() {
   const [soundEnabled, setSoundEnabled] = useState(false);
   const [hover, setHover] = useState<HoverPayload | null>(null);
   const [flyRequestKey, setFlyRequestKey] = useState(0);
+  const [activeCert, setActiveCert] = useState<CertificatePreview | null>(null);
 
   useEffect(() => {
     return () => {
@@ -174,7 +176,9 @@ export default function App() {
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
       if (e.key === 'Escape') {
-        if (indexOpen) {
+        if (activeCert) {
+          setActiveCert(null);
+        } else if (indexOpen) {
           setIndexOpen(false);
         } else if (activeZone !== 'overview') {
           handleResetView();
@@ -187,7 +191,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [activeZone, handleResetView, indexOpen]);
+  }, [activeCert, activeZone, handleResetView, indexOpen]);
 
   const syncState = useMemo<WorldSyncState>(
     () => ({
@@ -281,7 +285,10 @@ export default function App() {
         onSelectProject={handleSelectProject}
         onSelectSkill={handleSelectSkill}
         onSelectAch={handleSelectAch}
+        onViewCertificate={setActiveCert}
       />
+
+      <CertificateModal cert={activeCert} onClose={() => setActiveCert(null)} />
     </main>
   );
 }
