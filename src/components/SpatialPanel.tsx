@@ -402,10 +402,6 @@ export function SpatialPanel({
                 </button>
               </div>
             )}
-
-            <p className="text-xs text-[#F5F7FF]/50">
-              Replace placeholders with verified certifications, honors, or milestones.
-            </p>
           </div>
         )}
 
