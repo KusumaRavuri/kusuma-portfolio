@@ -44,6 +44,8 @@ export interface ExperienceItem {
   period: string;
   summary: string;
   highlights: string[];
+  certificateUrl?: string;
+  certificateLabel?: string;
 }
 
 export interface ProjectItem {
@@ -77,6 +79,8 @@ export interface AchievementStar {
   period: string;
   description: string;
   position: [number, number, number];
+  certificateUrl?: string;
+  certificateLabel?: string;
 }
 
 
@@ -247,6 +251,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Developed a Flask-based application portal with multi-step forms, file uploads, PDF generation, and Excel record management.',
       'Presented the work to the Director of ADA.',
     ],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/experience-1.pdf`,
+    certificateLabel: 'View Certificate',
   },
   {
     id: 'exp-2',
@@ -260,6 +266,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Used Python and Pandas for data preprocessing and exploratory data analysis.',
       'Explored air-quality data patterns and created visualizations to communicate findings.',
     ],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/experience-2.pdf`,
+    certificateLabel: 'View Certificate',
   },
   {
     id: 'exp-3',
@@ -273,6 +281,8 @@ export const EXPERIENCE_ITEMS: ExperienceItem[] = [
       'Completed 20+ hours of training in Data Science.',
       'Earned more than 15+ certifications through the learning program.',
     ],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/experience-3.pdf`,
+    certificateLabel: 'View Certificate',
   },
 ];
 
@@ -465,6 +475,8 @@ export const ACHIEVEMENT_STARS: AchievementStar[] = [
     description:
       'Completed a Python-focused course covering programming fundamentals, automation, and practical problem-solving.',
     position: [-6.4, 9.6, -12.6],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/milestone-1.pdf`,
+    certificateLabel: 'View Certificate',
   },
   {
     id: 'ach-2',
@@ -475,6 +487,8 @@ export const ACHIEVEMENT_STARS: AchievementStar[] = [
     description:
       'Completed professional training focused on modern front-end development and building interactive web experiences.',
     position: [-3.1, 11.4, -13.6],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/milestone-2.pdf`,
+    certificateLabel: 'View Certificate',
   },
   {
     id: 'ach-3',
@@ -485,6 +499,8 @@ export const ACHIEVEMENT_STARS: AchievementStar[] = [
     description:
       'Completed a practical data analytics job simulation involving data analysis and visualization tasks.',
     position: [0.2, 10.2, -14.2],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/milestone-3.pdf`,
+    certificateLabel: 'View Certificate',
   },
   {
     id: 'ach-4',
@@ -495,6 +511,8 @@ export const ACHIEVEMENT_STARS: AchievementStar[] = [
     description:
       'Completed introductory learning in augmented reality concepts and ARCore-based development.',
     position: [3.6, 11.6, -13.3],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/milestone-4.pdf`,
+    certificateLabel: 'View Certificate',
   },
   {
     id: 'ach-5',
@@ -505,6 +523,8 @@ export const ACHIEVEMENT_STARS: AchievementStar[] = [
     description:
       'Completed training focused on using Claude Code for AI-assisted software development workflows.',
     position: [6.8, 9.3, -12.2],
+    certificateUrl: `${import.meta.env.BASE_URL}certificates/milestone-5.pdf`,
+    certificateLabel: 'View Certificate',
   },
 ];
 
@@ -528,6 +548,8 @@ export const AGENTIC_WORKSHOP = {
     'Model Context Protocol (MCP)',
     'Workflow Automation',
   ],
+  certificateUrl: `${import.meta.env.BASE_URL}certificates/agentic-ai-workshop.pdf`,
+  certificateLabel: 'View Certificate',
 };
 
 
