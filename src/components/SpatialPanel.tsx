@@ -1,4 +1,5 @@
-import { ArrowUpRight, FileText, Github, Linkedin, Mail, X } from 'lucide-react';
+import { ArrowUpRight, Award, FileText, Github, Linkedin, Mail, X } from 'lucide-react';
+import { CertificatePreview } from './CertificateModal';
 import {
   ACHIEVEMENT_STARS,
   AGENTIC_WORKSHOP,
@@ -27,6 +28,7 @@ interface SpatialPanelProps {
   onSelectProject: (id: string) => void;
   onSelectSkill: (id: string) => void;
   onSelectAch: (id: string) => void;
+  onViewCertificate: (cert: CertificatePreview) => void;
 }
 
 export function SpatialPanel({
@@ -44,6 +46,7 @@ export function SpatialPanel({
   onSelectProject,
   onSelectSkill,
   onSelectAch,
+  onViewCertificate,
 }: SpatialPanelProps) {
   if (activeZone === 'overview') return null;
 
@@ -131,7 +134,7 @@ export function SpatialPanel({
                   href={PROFILE.links.resume}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 rounded-lg border border-white/12 px-3 py-2"
+                  className="flex items-center gap-2 rounded-lg border border-white/12 px-3 py-2 text-[#F5F7FF]/85 transition-colors hover:border-[#65C7FF]/50 hover:text-[#F5F7FF]"
                 >
                   <FileText className="h-3.5 w-3.5" />
                   <span className="truncate">Resume</span>
@@ -219,6 +222,27 @@ export function SpatialPanel({
                 ))}
               </ul>
             </div>
+
+            {exp.certificateUrl && (
+              <div className="border-t border-white/10 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!exp.certificateUrl) return;
+                    onViewCertificate({
+                      title: exp.role,
+                      issuer: `${exp.organization} · ${exp.period}`,
+                      url: exp.certificateUrl,
+                      label: exp.certificateLabel ?? 'Experience Certificate',
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-[#F5F7FF]/80 transition-colors hover:border-[#65C7FF]/50 hover:text-[#F5F7FF]"
+                >
+                  <Award className="h-3.5 w-3.5 text-[#65C7FF]/85" />
+                  <span>{exp.certificateLabel ?? 'View Certificate'}</span>
+                </button>
+              </div>
+            )}
           </div>
         )}
 
@@ -355,6 +379,33 @@ export function SpatialPanel({
                 {ach.issuer} · {ach.period}
               </p>
             </div>
+
+            <p className="text-sm leading-relaxed text-[#F5F7FF]/85">{ach.description}</p>
+
+            {ach.certificateUrl && (
+              <div className="border-t border-white/10 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (!ach.certificateUrl) return;
+                    onViewCertificate({
+                      title: ach.title,
+                      issuer: `${ach.issuer} · ${ach.period}`,
+                      url: ach.certificateUrl,
+                      label: ach.certificateLabel ?? 'Certificate',
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-[#F5F7FF]/80 transition-colors hover:border-[#65C7FF]/50 hover:text-[#F5F7FF]"
+                >
+                  <Award className="h-3.5 w-3.5 text-[#65C7FF]/85" />
+                  <span>{ach.certificateLabel ?? 'View Certificate'}</span>
+                </button>
+              </div>
+            )}
+
+            <p className="text-xs text-[#F5F7FF]/50">
+              Replace placeholders with verified certifications, honors, or milestones.
+            </p>
           </div>
         )}
 
@@ -388,6 +439,26 @@ export function SpatialPanel({
                 {AGENTIC_WORKSHOP.topics.join(' · ')}
               </p>
             </div>
+
+            {AGENTIC_WORKSHOP.certificateUrl && (
+              <div className="border-t border-white/10 pt-4">
+                <button
+                  type="button"
+                  onClick={() => {
+                    onViewCertificate({
+                      title: AGENTIC_WORKSHOP.title,
+                      issuer: `${AGENTIC_WORKSHOP.institution} · ${AGENTIC_WORKSHOP.date}`,
+                      url: AGENTIC_WORKSHOP.certificateUrl,
+                      label: AGENTIC_WORKSHOP.certificateLabel,
+                    });
+                  }}
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-white/15 px-3 py-1.5 text-xs font-medium text-[#F5F7FF]/80 transition-colors hover:border-[#65C7FF]/50 hover:text-[#F5F7FF]"
+                >
+                  <Award className="h-3.5 w-3.5 text-[#65C7FF]/85" />
+                  <span>{AGENTIC_WORKSHOP.certificateLabel}</span>
+                </button>
+              </div>
+            )}
           </div>
         )}
 
