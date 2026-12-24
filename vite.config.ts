@@ -6,7 +6,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-    base: '/kusuma-portfolio/',
+    base: '/portfolio/',
     plugins: [
       react(),
       tailwindcss(),
