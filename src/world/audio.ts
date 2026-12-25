@@ -1,30 +1,54 @@
-// Subtle procedural Web Audio synthesizer — silent by default until toggled on.
-// Tuned to avoid pops, clipping, and resume glitches on mobile browsers.
+// Subtle click-only Web Audio chimes — silent by default until toggled on,
+// with zero continuous background hum so phones stay completely quiet when idle
+// or rotating between portrait and landscape.
 
 const PENTATONIC = [220, 261.63, 293.66, 329.63, 392.0, 440.0, 523.25, 587.33];
+
+type AudioParamWithHold = AudioParam & {
+  cancelAndHoldAtTime?: (time: number) => AudioParam;
+};
 
 export class WorldAudio {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
   private limiter: DynamicsCompressorNode | null = null;
-  private droneFilter: BiquadFilterNode | null = null;
-  private droneGain: GainNode | null = null;
-  private droneOsc1: OscillatorNode | null = null;
-  private droneOsc2: OscillatorNode | null = null;
   private pendingTimeouts: Set<number> = new Set();
   private suspendTimer: number | null = null;
+  private rotationResumeTimer: number | null = null;
+  private lastViewportWidth = 0;
+  private lastViewportHeight = 0;
   private lastChimeTime = 0;
-  private targetEnergy = 0;
+  private rotating = false;
   private enabled = false;
   private disposed = false;
 
   private readonly handleVisibilityChange = (): void => {
     if (!this.ctx || !this.masterGain || !this.enabled) return;
     if (document.hidden) {
-      this.fadeMasterTo(0.0, 0.12);
-    } else {
-      void this.resumeAndFadeIn();
+      this.clearRotationTimer();
+      this.clearPendingTimeouts();
+      this.fadeMasterTo(0.0, 0.06);
+      this.scheduleSuspend(100);
+    } else if (!this.rotating) {
+      void this.resumeContext();
     }
+  };
+
+  private readonly handleOrientationChange = (): void => {
+    if (!this.enabled || !this.ctx) return;
+    this.pauseForLayoutChange();
+  };
+
+  private readonly handleResize = (): void => {
+    if (!this.enabled || !this.ctx) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    const dw = Math.abs(w - this.lastViewportWidth);
+    const dh = Math.abs(h - this.lastViewportHeight);
+    this.lastViewportWidth = w;
+    this.lastViewportHeight = h;
+    if (dw < 24 && dh < 120) return;
+    this.pauseForLayoutChange();
   };
 
   public isEnabled(): boolean {
@@ -47,26 +71,66 @@ export class WorldAudio {
     }
   }
 
+  private clearRotationTimer(): void {
+    if (this.rotationResumeTimer !== null) {
+      window.clearTimeout(this.rotationResumeTimer);
+      this.rotationResumeTimer = null;
+    }
+  }
+
   private clearPendingTimeouts(): void {
     this.pendingTimeouts.forEach((id) => window.clearTimeout(id));
     this.pendingTimeouts.clear();
   }
 
+  private scheduleSuspend(delayMs: number): void {
+    this.clearSuspendTimer();
+    this.suspendTimer = window.setTimeout(() => {
+      this.suspendTimer = null;
+      if ((this.enabled && !this.rotating && !document.hidden) || this.disposed) return;
+      if (this.ctx && this.ctx.state === 'running') {
+        void this.ctx.suspend().catch(() => undefined);
+      }
+    }, delayMs);
+  }
+
+  private pauseForLayoutChange(): void {
+    this.rotating = true;
+    this.clearPendingTimeouts();
+    this.fadeMasterTo(0.0, 0.03);
+    this.scheduleSuspend(50);
+
+    this.clearRotationTimer();
+    this.rotationResumeTimer = window.setTimeout(() => {
+      this.rotationResumeTimer = null;
+      this.rotating = false;
+      if (this.enabled && !document.hidden && !this.disposed) {
+        void this.resumeContext();
+      }
+    }, 520);
+  }
+
   private enable(): void {
     if (this.disposed) return;
     this.clearSuspendTimer();
+    this.clearRotationTimer();
+    this.rotating = false;
+    this.lastViewportWidth = window.innerWidth;
+    this.lastViewportHeight = window.innerHeight;
 
     if (!this.ctx) {
       this.init();
       document.addEventListener('visibilitychange', this.handleVisibilityChange);
+      window.addEventListener('orientationchange', this.handleOrientationChange);
+      window.addEventListener('resize', this.handleResize);
     }
     this.enabled = true;
-    void this.resumeAndFadeIn();
+    void this.resumeContext();
   }
 
-  private async resumeAndFadeIn(): Promise<void> {
+  private async resumeContext(): Promise<void> {
     const ctx = this.ctx;
-    if (!ctx || !this.enabled || this.disposed) return;
+    if (!ctx || !this.enabled || this.rotating || this.disposed) return;
 
     if (ctx.state === 'suspended') {
       try {
@@ -76,37 +140,34 @@ export class WorldAudio {
       }
     }
 
-    if (!this.enabled || this.disposed || this.ctx !== ctx) return;
-    this.startDrone();
-    this.fadeMasterTo(0.14, 0.45);
-    this.updateWorldEnergy(this.targetEnergy);
+    if (!this.enabled || this.rotating || this.disposed || this.ctx !== ctx) return;
+    this.fadeMasterTo(0.18, 0.08);
   }
 
   private disable(): void {
     this.enabled = false;
+    this.rotating = false;
     this.clearPendingTimeouts();
-    this.clearSuspendTimer();
+    this.clearRotationTimer();
+    this.fadeMasterTo(0.0, 0.12);
+    this.scheduleSuspend(180);
+  }
 
-    this.fadeMasterTo(0.0, 0.18);
-
-    // Wait for fade-out to finish before stopping oscillators and suspending
-    // so mobile audio hardware never emits a stop/cut pop.
-    this.suspendTimer = window.setTimeout(() => {
-      this.suspendTimer = null;
-      if (this.enabled || this.disposed) return;
-      this.stopDrone();
-      if (this.ctx && this.ctx.state === 'running') {
-        void this.ctx.suspend().catch(() => undefined);
-      }
-    }, 260);
+  private holdParam(param: AudioParam, now: number): void {
+    const p = param as AudioParamWithHold;
+    if (typeof p.cancelAndHoldAtTime === 'function') {
+      p.cancelAndHoldAtTime(now);
+    } else {
+      param.cancelScheduledValues(now);
+      param.setValueAtTime(param.value, now);
+    }
   }
 
   private fadeMasterTo(target: number, durationSec: number): void {
     if (!this.ctx || !this.masterGain) return;
     const now = this.ctx.currentTime;
     const gain = this.masterGain.gain;
-    gain.cancelScheduledValues(now);
-    gain.setValueAtTime(gain.value, now);
+    this.holdParam(gain, now);
     gain.linearRampToValueAtTime(target, now + durationSec);
   }
 
@@ -116,9 +177,12 @@ export class WorldAudio {
       (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     if (!AudioCtx) return;
 
-    this.ctx = new AudioCtx();
+    try {
+      this.ctx = new AudioCtx({ latencyHint: 'playback' });
+    } catch {
+      this.ctx = new AudioCtx();
+    }
 
-    // Soft limiter prevents digital clipping/crackling on phone speakers
     this.limiter = this.ctx.createDynamicsCompressor();
     this.limiter.threshold.value = -12;
     this.limiter.knee.value = 24;
@@ -130,71 +194,23 @@ export class WorldAudio {
     this.masterGain = this.ctx.createGain();
     this.masterGain.gain.value = 0.0;
     this.masterGain.connect(this.limiter);
-
-    // Gentle low-pass filter keeps ambient pad smooth on small speakers
-    this.droneFilter = this.ctx.createBiquadFilter();
-    this.droneFilter.type = 'lowpass';
-    this.droneFilter.frequency.value = 290;
-    this.droneFilter.Q.value = 0.7;
-    this.droneFilter.connect(this.masterGain);
-
-    this.droneGain = this.ctx.createGain();
-    this.droneGain.gain.value = 0.14;
-    this.droneGain.connect(this.droneFilter);
   }
 
-  private startDrone(): void {
-    if (!this.ctx || !this.droneGain || this.droneOsc1 || this.droneOsc2) return;
-    const now = this.ctx.currentTime;
-
-    // Pure sine waves avoid harsh buzz/resonance on mobile speakers
-    const osc1 = this.ctx.createOscillator();
-    osc1.type = 'sine';
-    osc1.frequency.setValueAtTime(164.81, now); // E3
-    osc1.connect(this.droneGain);
-    osc1.start(now);
-
-    const osc2 = this.ctx.createOscillator();
-    osc2.type = 'sine';
-    osc2.frequency.setValueAtTime(220.0, now); // A3
-    osc2.connect(this.droneGain);
-    osc2.start(now);
-
-    this.droneOsc1 = osc1;
-    this.droneOsc2 = osc2;
-  }
-
-  private stopDrone(): void {
-    const osc1 = this.droneOsc1;
-    const osc2 = this.droneOsc2;
-    this.droneOsc1 = null;
-    this.droneOsc2 = null;
-
-    for (const osc of [osc1, osc2]) {
-      if (!osc) continue;
-      try {
-        osc.stop();
-        osc.disconnect();
-      } catch {
-        // Ignore already-stopped oscillators
-      }
-    }
-  }
-
-  public updateWorldEnergy(ratio: number): void {
-    this.targetEnergy = Math.min(1, Math.max(0, ratio));
-    if (!this.ctx || !this.droneGain || !this.enabled || this.ctx.state !== 'running') return;
-    const now = this.ctx.currentTime;
-    const target = 0.12 + this.targetEnergy * 0.14;
-    this.droneGain.gain.cancelScheduledValues(now);
-    this.droneGain.gain.setValueAtTime(this.droneGain.gain.value, now);
-    this.droneGain.gain.linearRampToValueAtTime(target, now + 0.8);
+  public updateWorldEnergy(_ratio: number): void {
+    // No continuous background drone — kept for SceneEngine compatibility
   }
 
   public playChime(noteIndex = 0, volume = 0.28): void {
-    if (!this.enabled || !this.ctx || !this.masterGain || this.ctx.state !== 'running') return;
+    if (
+      !this.enabled ||
+      this.rotating ||
+      !this.ctx ||
+      !this.masterGain ||
+      this.ctx.state !== 'running'
+    ) {
+      return;
+    }
 
-    // Rate-limit overlapping taps so mobile audio buffers don't crackle
     const nowMs = performance.now();
     if (nowMs - this.lastChimeTime < 65) return;
     this.lastChimeTime = nowMs;
@@ -217,8 +233,8 @@ export class WorldAudio {
     const env = this.ctx.createGain();
     env.gain.setValueAtTime(0.0, now);
     env.gain.linearRampToValueAtTime(peak, now + 0.035);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 1.25);
-    env.gain.linearRampToValueAtTime(0.0, now + 1.32);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 1.2);
+    env.gain.linearRampToValueAtTime(0.0, now + 1.28);
 
     osc.connect(env);
     overtone.connect(overtoneGain);
@@ -234,12 +250,12 @@ export class WorldAudio {
 
     osc.start(now);
     overtone.start(now);
-    osc.stop(now + 1.36);
-    overtone.stop(now + 1.36);
+    osc.stop(now + 1.32);
+    overtone.stop(now + 1.32);
   }
 
   public playSecretChord(): void {
-    if (!this.enabled) return;
+    if (!this.enabled || this.rotating) return;
     [0, 2, 4, 6].forEach((n, idx) => {
       const id = window.setTimeout(() => {
         this.pendingTimeouts.delete(id);
@@ -252,10 +268,13 @@ export class WorldAudio {
   public dispose(): void {
     this.disposed = true;
     this.enabled = false;
+    this.rotating = false;
     this.clearPendingTimeouts();
     this.clearSuspendTimer();
+    this.clearRotationTimer();
     document.removeEventListener('visibilitychange', this.handleVisibilityChange);
-    this.stopDrone();
+    window.removeEventListener('orientationchange', this.handleOrientationChange);
+    window.removeEventListener('resize', this.handleResize);
     try {
       void this.ctx?.close();
     } catch {
@@ -264,7 +283,5 @@ export class WorldAudio {
     this.ctx = null;
     this.masterGain = null;
     this.limiter = null;
-    this.droneFilter = null;
-    this.droneGain = null;
   }
 }
