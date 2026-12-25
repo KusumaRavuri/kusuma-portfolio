@@ -102,6 +102,9 @@ export class SceneEngine {
   private orbPulse = 0;
   private keys = new Set<string>();
   private hasInteracted = false;
+  private resizeRaf = 0;
+  private lastW = 0;
+  private lastH = 0;
 
   // Bound event listeners
   private onResizeBound: () => void;
@@ -142,6 +145,8 @@ export class SceneEngine {
     this.renderer.toneMappingExposure = 1.12;
     this.renderer.setPixelRatio(this.isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     this.renderer.setSize(width, height);
+    this.lastW = width;
+    this.lastH = height;
     this.renderer.shadowMap.enabled = !this.isSoftwareGl;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.domElement.style.display = 'block';
@@ -270,11 +275,19 @@ export class SceneEngine {
   }
 
   private handleResize(): void {
-    const w = Math.max(this.container.clientWidth, 1);
-    const h = Math.max(this.container.clientHeight, 1);
-    this.camera.aspect = w / h;
-    this.camera.updateProjectionMatrix();
-    this.renderer.setSize(w, h);
+    if (this.resizeRaf) cancelAnimationFrame(this.resizeRaf);
+    this.resizeRaf = requestAnimationFrame(() => {
+      this.resizeRaf = 0;
+      if (this.disposed) return;
+      const w = Math.max(this.container.clientWidth, 1);
+      const h = Math.max(this.container.clientHeight, 1);
+      if (w === this.lastW && h === this.lastH) return;
+      this.lastW = w;
+      this.lastH = h;
+      this.camera.aspect = w / h;
+      this.camera.updateProjectionMatrix();
+      this.renderer.setSize(w, h);
+    });
   }
 
   private updateNdcFromEvent(e: PointerEvent): void {
@@ -916,6 +929,7 @@ export class SceneEngine {
   public dispose(): void {
     this.disposed = true;
     cancelAnimationFrame(this.frameId);
+    if (this.resizeRaf) cancelAnimationFrame(this.resizeRaf);
     window.clearTimeout(this.frameId);
 
     window.removeEventListener('resize', this.onResizeBound);
